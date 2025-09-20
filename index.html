@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Folha de Ponto</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Tela de Login -->
+    <div id="loginScreen" class="screen active">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <i class="fas fa-clock"></i>
+                    <h1>Sistema de Ponto</h1>
+                    <p>Faça login para acessar o sistema</p>
+                </div>
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="matricula">Matrícula</label>
+                        <input type="text" id="matricula" name="matricula" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="senha">Senha</label>
+                        <input type="password" id="senha" name="senha" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Entrar
+                    </button>
+                </form>
+                <div class="login-info">
+                    <p><strong>Usuários de teste:</strong></p>
+                    <p>Funcionários: 103, 116, 121, etc. | Senha: 123</p>
+                    <p>RH: RH001 | Supervisor: SUP001 | Gerente: GER001 | Senha: 123</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela Principal -->
+    <div id="mainScreen" class="screen">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-clock"></i>
+                    <span>Sistema de Ponto</span>
+                </div>
+                <div class="user-info">
+                    <span id="userName">Usuário</span>
+                    <button id="logoutBtn" class="btn btn-secondary">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Sair
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="navigation">
+            <div class="nav-content">
+                <button class="nav-btn active" data-section="ponto">
+                    <i class="fas fa-clock"></i>
+                    Registrar Ponto
+                </button>
+                <button class="nav-btn" data-section="historico">
+                    <i class="fas fa-history"></i>
+                    Histórico
+                </button>
+                <button class="nav-btn admin-only" data-section="usuarios" style="display: none;">
+                    <i class="fas fa-users"></i>
+                    Usuários
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Seção Registrar Ponto -->
+            <section id="pontoSection" class="content-section active">
+                <div class="section-header">
+                    <h2>Registrar Ponto</h2>
+                    <p id="currentDate"></p>
+                </div>
+                
+                <div class="ponto-grid">
+                    <div class="ponto-card">
+                        <div class="ponto-status" id="pontoStatus">
+                            <div class="status-item">
+                                <span class="status-label">Entrada:</span>
+                                <span class="status-time" id="entradaTime">--:--</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Saída Almoço:</span>
+                                <span class="status-time" id="saidaAlmocoTime">--:--</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Volta Almoço:</span>
+                                <span class="status-time" id="voltaAlmocoTime">--:--</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Saída:</span>
+                                <span class="status-time" id="saidaTime">--:--</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="ponto-actions">
+                        <button class="ponto-btn" id="entradaBtn" data-tipo="entrada">
+                            <i class="fas fa-play"></i>
+                            Entrada
+                        </button>
+                        <button class="ponto-btn" id="saidaAlmocoBtn" data-tipo="saida_almoco">
+                            <i class="fas fa-utensils"></i>
+                            Saída Almoço
+                        </button>
+                        <button class="ponto-btn" id="voltaAlmocoBtn" data-tipo="volta_almoco">
+                            <i class="fas fa-undo"></i>
+                            Volta Almoço
+                        </button>
+                        <button class="ponto-btn" id="saidaBtn" data-tipo="saida">
+                            <i class="fas fa-stop"></i>
+                            Saída
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção Histórico -->
+            <section id="historicoSection" class="content-section">
+                <div class="section-header">
+                    <h2>Histórico de Pontos</h2>
+                    <div class="filters">
+                        <div class="filter-group admin-only" style="display: none;">
+                            <label for="filtroMatricula">Matrícula:</label>
+                            <select id="filtroMatricula">
+                                <option value="">Todos os usuários</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="dataInicio">Data Início:</label>
+                            <input type="date" id="dataInicio">
+                        </div>
+                        <div class="filter-group">
+                            <label for="dataFim">Data Fim:</label>
+                            <input type="date" id="dataFim">
+                        </div>
+                        <button class="btn btn-primary" id="filtrarBtn">
+                            <i class="fas fa-search"></i>
+                            Filtrar
+                        </button>
+                        <button class="btn btn-success" id="exportarBtn">
+                            <i class="fas fa-download"></i>
+                            Exportar
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="historico-table">
+                    <table id="historicoTable">
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Entrada</th>
+                                <th>Saída Almoço</th>
+                                <th>Volta Almoço</th>
+                                <th>Saída</th>
+                                <th>Total Horas</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historicoTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Seção Usuários (Admin) -->
+            <section id="usuariosSection" class="content-section">
+                <div class="section-header">
+                    <h2>Gerenciar Usuários</h2>
+                </div>
+                
+                <div class="usuarios-grid" id="usuariosGrid">
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal de Exportação -->
+    <div id="exportModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Exportar Relatório</h3>
+                <button class="modal-close" id="closeExportModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="export-options">
+                    <button class="btn btn-success" id="exportExcelBtn">
+                        <i class="fas fa-file-excel"></i>
+                        Exportar Excel
+                    </button>
+                    <button class="btn btn-danger" id="exportPdfBtn">
+                        <i class="fas fa-file-pdf"></i>
+                        Exportar PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Carregando...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
